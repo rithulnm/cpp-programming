@@ -37,6 +37,6 @@ int main() {
     dif.resize(info[0]);
     for (auto& p : dif) cin >> p;
 
-    solve();
+    generate_subsets(0,0,0,0,0);
     return 0;
 }

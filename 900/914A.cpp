@@ -1,29 +1,28 @@
+#include <algorithm> // for std::max
 #include <iostream>
-#include <cmath>
-#include <climits>
-#include <algorithm>
 
-int main() {
-    int n;
-    long long larg = LLONG_MIN;
+class Foo
+{
+private:
+    int m_x{};
+    int m_y{};
 
-    std::cin >> n;
-
-    while (n--) {
-        long long a;
-        std::cin >> a;
-
-        if (a < 0) {
-            larg = std::max(larg, a);
-        }
-        else {
-            long long root = sqrt(a);
-
-            if (root * root != a) {
-                larg = std::max(larg, a);
-            }
-        }
+public:
+    Foo(int x, int y)
+        : m_y { std::max(x, y) }, m_x { m_y } // issue on this line
+    {
     }
 
-    std::cout << larg << '\n';
+    void print() const
+    {
+        std::cout << "Foo(" << m_x << ", " << m_y << ")\n";
+    }
+};
+
+int main()
+{
+    Foo foo { 6, 7 };
+    foo.print();
+
+    return 0;
 }

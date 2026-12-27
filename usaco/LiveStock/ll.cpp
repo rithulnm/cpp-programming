@@ -6,7 +6,6 @@ vector<string> cows = {"Bessie", "Buttercup", "Belinda", "Beatrice", "Bella", "B
 vector<vector<string>> instr(n, vector<string>(6));
 
 void order() {
-    
     do{
         bool pos = true;
         for (int i=0; i<n; i++){
